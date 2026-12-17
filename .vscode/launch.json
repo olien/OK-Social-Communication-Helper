@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:OK Social Communication Helper}",
+            "name": "Debug ClaudeTextEditor",
+            "target": "ClaudeTextEditor",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug ClaudeTextEditor"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:OK Social Communication Helper}",
+            "name": "Release ClaudeTextEditor",
+            "target": "ClaudeTextEditor",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release ClaudeTextEditor"
+        }
+    ]
+}

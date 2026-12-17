@@ -1,0 +1,147 @@
+# OK Social Communication Helper
+
+Aktuelle Version: **1.9.0** (Build 16). Änderungen stehen im [Changelog](CHANGELOG.md).
+
+Menüleisten-App für macOS (wie OK Farbeimer): Texte für Social Media, E-Mails und Nachrichten
+korrigieren, umformulieren oder beantworten lassen – mit Claude, **ohne API-Key**.
+
+## Bedienung
+
+- **Klick** auf das Sprechblasen-Symbol oben in der Menüleiste öffnet das Fenster, nochmal klicken blendet es aus.
+- Das Fenster ist **frei vergrößerbar** und merkt sich Größe und Position. Verschieben: am Hintergrund ziehen.
+- **Esc** oder **⌘W** schließt das Fenster. Dabei werden **alle Eingaben gelöscht** (Nachricht, Infos, Ergebnis). Einstellungen bleiben.
+- **Alles löschen** (⌘N) rechts in der Optionen-Leiste leert alle Felder sofort.
+- In den blauen Kopfleisten: links **Einfügen** und **Leeren**, rechts **Kopieren** und **Leeren**.
+- **Reiter** oben: **Texte** (⌘1), **Regeln** (⌘2), **Einstellungen** (⌘,), **Hilfe** (⌘?).
+- **Einstellungen**: Konto (Abmelden / Verbinden), Modell, Unterschrift per Du / per Sie, Datenschutz, Version, Beenden.
+- **Hilfe**: diese Anleitung und das Changelog.
+- **Schriftgröße** der Textfelder: Einstellungen → Darstellung (Klein bis Sehr groß) oder ⌘+ / ⌘− / ⌘0.
+- **Rechtsklick** auf das Menüleisten-Symbol: Öffnen / Beenden.
+- Kein Dock-Symbol. ⌘C / ⌘V / ⌘X / ⌘A / ⌘Z funktionieren in beiden Textfeldern.
+
+### Aktionen
+
+Unten links stehen drei Knöpfe:
+
+| Knopf | Tastenkürzel | Was passiert |
+| --- | --- | --- |
+| **Beantworten** | ⌥⌘↩ | 1. Klick öffnet das Feld **Infos für die Antwort**, der Knopf heißt dann **Antwort schreiben**. 2. Klick schreibt die Antwort auf die eingegebene Nachricht. Stichpunkte aus dem Infofeld (z. B. „Termin passt, Angebot kommt bis Freitag“) fließen ein. |
+| **Korrigieren** | ⌘↩ | Rechtschreibung, Grammatik, Zeichensetzung. Inhalt und Ton bleiben gleich. |
+| **Umformulieren** | ⇧⌘↩ | Klarer, prägnanter, freundlich und höflich. |
+
+Korrigieren oder Umformulieren schließt das Infofeld wieder (oder „Schließen“ im Infofeld).
+Rechts: **Kopieren** und **Leeren** in der Kopfleiste, unten **In Zwischenablage kopieren**.
+
+Antworten sind **immer freundlich und höflich**, aber natürlich – ohne geschwollene Floskeln wie „Vielen Dank für Ihr Vertrauen in uns“. Ausgegeben wird reiner Text ohne Markdown.
+
+### Optionen
+
+| Option | Auswahl | Wirkung |
+| --- | --- | --- |
+| **Anrede** | Wie im Text / Du / Sie | Erzwingt Du- oder Sie-Form. Beim Antworten bestimmt sie auch die Unterschrift: Du → z. B. „Alex“, Sie → z. B. „Alex Muster“, Wie im Text → je nachdem, ob der Absender duzt oder siezt. Die Namen fragt die App beim ersten Start ab, ändern lassen sie sich unter **Einstellungen**. Ohne Angabe enden Antworten ohne Namen. |
+| **Stil** | Normal / Technisch / Einfach | Sachlich mit Fachbegriffen oder leicht verständlich mit kurzen Sätzen. |
+| **Technische Inhalte einfacher erklären** | Checkbox | Fachliches so erklären, dass Laien es verstehen. |
+| **Fazit mit To-dos / Fragen am Ende** | Checkbox | Hängt einen Abschnitt „Fazit“ mit offenen To-dos und Rückfragen an. |
+
+Anrede, Stil und die Checkboxen gelten für „Umformulieren“ und „Beantworten“.
+„Korrigieren“ ändert bewusst nur Fehler. Alle Einstellungen bleiben nach einem Neustart erhalten.
+
+### Welches Modell für Text?
+
+| Modell | Wann |
+| --- | --- |
+| **Haiku** | Am schnellsten. Für reine Rechtschreib- und Grammatikkorrektur reicht es fast immer. |
+| **Sonnet** | Die beste Mischung aus Tempo und Qualität. Empfehlung als Standard, gerade fürs Umformulieren. |
+| **Opus** | Das stärkste Modell und am langsamsten. Lohnt sich nur bei anspruchsvollen Texten, wo Ton und Feinheiten wichtig sind. |
+
+## Eigene Regeln (wie eine CLAUDE.md)
+
+Im Reiter **Regeln** (⌘2) gibt es einen Editor für
+eigene Text- und Verhaltensregeln. Sie gelten bei **jeder** Anfrage – Korrigieren, Umformulieren, Antworten.
+
+- Gespeichert als Markdown-Datei: `~/Library/Application Support/OK Social Communication Helper/Regeln.md`
+  („Im Finder zeigen“ im Editor). Die Datei kann auch mit jedem anderen Editor bearbeitet oder gesichert werden.
+- Beim ersten Start wird eine Vorlage angelegt; „Vorlage einsetzen“ holt sie zurück.
+- Am besten eine Regel pro Zeile mit „- “ davor, Überschriften mit `#`.
+- Die eigenen Regeln haben Vorrang vor allgemeinen Stilwünschen, können aber die festen Regeln nicht aushebeln
+  (nur fertigen Text ausgeben, nichts erfinden, nie nach Passwörtern fragen).
+- Auch die Regeln laufen vor dem Senden durch den Passwort-Filter.
+
+Beispiele:
+
+```markdown
+- Bei Kunden aus dem Gesundheitsbereich immer per Sie.
+- Termine immer als „Mo., 12.01.“ schreiben.
+- „REDAXO“ immer in Großbuchstaben.
+- Keine Anglizismen, wenn es ein gutes deutsches Wort gibt.
+```
+
+## Datenschutz & Sicherheit
+
+**Passwörter und Tokens werden nie gesendet.** Vor jedem Senden prüft die App den Text auf dem
+Mac und ersetzt Fundstellen durch `[ENTFERNT]`. Unten in der Statusleiste steht, wie viele Stellen
+entfernt wurden. Erkannt werden u. a.:
+
+- `Passwort: …`, `password=…`, `Kennwort ist …`, `PIN: …`, `token: …`, `api_key = …`, `secret: …`
+- Zugangsdaten in Links (`https://benutzer:passwort@host`)
+- API-Keys und Tokens (Anthropic/OpenAI `sk-…`, GitHub `ghp_…`/`github_pat_…`, GitLab, AWS, Google, Slack, Stripe, JWT, `Bearer …`)
+- private Schlüssel (`-----BEGIN … PRIVATE KEY-----`)
+- sonstige lange Zufalls-Zeichenketten (ab 32 Zeichen, Buchstaben und Ziffern gemischt)
+
+Kein Filter erkennt alles – ein Passwort wie „Sonnenschein“ ohne Hinweiswort davor fällt nicht auf.
+
+**Kein Zugriff auf irgendetwas.** Claude bekommt nur den Text und darf nichts anderes tun:
+keine Werkzeuge (`--tools ""`, `--disallowedTools "*"`), keine Rückfragen-Rechte
+(`--permission-mode dontAsk`), keine MCP-Server/Connectoren (`--strict-mcp-config`), keine Hooks.
+Claude Code läuft in einem leeren Ordner, nicht in deinen Projekten.
+
+**Inkognito.** Es wird kein Gesprächsverlauf gespeichert: keine Sitzung auf dem Mac
+(`--no-session-persistence`), keine Eingabe-Historie, und die Anfragen tauchen nicht in den Chats
+auf claude.ai auf. Wie Anthropic die Anfragen selbst verarbeitet, richtet sich nach den
+Datenschutz-Einstellungen deines Claude-Kontos (claude.ai → Einstellungen → Datenschutz).
+
+## Voraussetzungen
+
+- macOS 13 (Ventura) oder neuer
+- Claude-Konto (Pro, Max, Team oder Enterprise)
+- Claude Code (die App findet auch das `claude` aus der VS-Code-Erweiterung). Fehlt es, bietet
+  die App „Claude Code installieren“ an.
+- Zum Selberbauen: Apples Entwicklerwerkzeuge (`xcode-select --install`)
+
+## Bauen & Installieren
+
+```bash
+git clone https://github.com/olien/OK-Social-Communication-Helper.git
+cd OK-Social-Communication-Helper
+./build.sh            # baut build/OK Social Communication Helper.app (Apple Silicon + Intel)
+./build.sh install    # baut, kopiert nach /Applications und startet die App
+```
+
+## Verbindung zu Claude
+
+Die App ruft das lokal installierte Claude Code auf – wie die VS-Code-Erweiterung:
+
+1. Sucht `claude` und prüft mit `claude auth status`, ob du angemeldet bist.
+2. Falls nicht: **Mit Claude verbinden** → Browser öffnet sich → bestätigen.
+3. Jede Anfrage läuft über `claude -p` und die Antwort erscheint live, während Claude schreibt.
+
+Die App sieht und speichert keine Zugangsdaten. Nutzung zählt zu den Limits deines Claude-Abos;
+gedacht für die eigene, persönliche Nutzung.
+
+## Aufbau
+
+```
+Sources/
+├── App.swift               – Menüleisten-Symbol und Fenster (Popover)
+├── ContentView.swift       – Oberfläche, Optionen, Aktionen
+├── Optionen.swift          – Anrede, Stil, Anweisungen an Claude
+├── GeheimnisFilter.swift   – entfernt Passwörter/Tokens vor dem Senden
+├── Regeln.swift            – eigene Regeln (Regeln.md) laden, speichern, Editor
+├── Bereiche.swift          – Reiter, Einstellungen, Hilfe (README/Changelog)
+├── Styles.swift            – Farben und Knöpfe wie OK Dateiverschiebesoftware
+└── ClaudeVerbindung.swift  – findet `claude`, Anmeldung, Anfragen (gesperrt, inkognito)
+```
+
+## Lizenz
+
+[MIT](LICENSE) – frei nutzbar, veränderbar und weitergebbar, ohne Gewähr.

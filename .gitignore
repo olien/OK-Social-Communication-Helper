@@ -1,0 +1,6 @@
+.DS_Store
+/build/
+build-log.txt
+/.build/
+/Projektdokumentation.md
+/AUFGABE-*.md
