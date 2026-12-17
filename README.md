@@ -5,6 +5,62 @@ Aktuelle Version: **1.10.0** (Build 17). Änderungen stehen im [Changelog](CHANG
 Menüleisten-App für macOS (wie OK Farbeimer): Texte für Social Media, E-Mails und Nachrichten
 korrigieren, umformulieren oder beantworten lassen – mit Claude, **ohne API-Key**.
 
+## Installieren
+
+**Das brauchst du**
+
+- macOS 13 (Ventura) oder neuer, Apple Silicon oder Intel
+- ein Claude-Konto (Pro, Max, Team oder Enterprise), ein API-Key ist nicht nötig
+- Claude Code. Fehlt es, bietet die App „Claude Code installieren“ an. Das `claude` aus der VS-Code-Erweiterung findet sie auch.
+
+### Fertige App laden (am einfachsten)
+
+1. Auf der [Download-Seite](https://github.com/olien/OK-Social-Communication-Helper/releases/latest) unter „Assets“ die ZIP-Datei laden und per Doppelklick entpacken.
+2. Die App in den Ordner „Programme“ ziehen und öffnen.
+3. macOS blockiert den ersten Start, weil die App nicht von Apple beglaubigt ist. Öffne **Systemeinstellungen → Datenschutz & Sicherheit**, klicke weiter unten auf **Dennoch öffnen** und bestätige.
+
+Danach weiter mit „Einrichten“. Für ein Update lädst du die neue ZIP-Datei und ersetzt die App.
+
+### Einrichten
+
+1. Klicke oben in der Menüleiste auf die **Sprechblase**. Ein Dock-Symbol gibt es nicht.
+2. Gib deine Unterschrift ein oder wähle „Ohne Namen fortfahren“.
+3. Falls nötig: **Mit Claude verbinden** anklicken und im Browser bestätigen.
+
+### App selbst erstellen
+
+Dafür brauchst du zusätzlich **Xcode**, kostenlos im App Store. Die kleineren „Command Line Tools“ allein reichen nicht.
+Das aktuelle Xcode kann ein neueres macOS verlangen als die App selbst.
+
+**Schritt 1: Xcode einrichten** (einmalig)
+
+Installiere Xcode aus dem App Store, öffne es einmal und bestätige die Lizenz. Öffne dann das Programm
+„Terminal“ und führe diesen Befehl aus. Er fragt nach deinem Mac-Passwort:
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+```
+
+**Schritt 2: App laden, bauen und installieren**
+
+```bash
+git clone https://github.com/olien/OK-Social-Communication-Helper.git
+cd OK-Social-Communication-Helper
+./build.sh install
+```
+
+Das Skript baut die App, kopiert sie nach „Programme“ und startet sie.
+
+**Später aktualisieren:** im Terminal in den Ordner `OK-Social-Communication-Helper` wechseln und ausführen:
+
+```bash
+git pull
+./build.sh install
+```
+
+Nur bauen, ohne zu installieren: `./build.sh`. Die App liegt dann im Ordner `build`.
+Hilfe bei Problemen steht im [Schnellstart](https://github.com/olien/OK-Social-Communication-Helper/blob/main/QUICKSTART.md).
+
 ## Bedienung
 
 - **Klick** auf das Sprechblasen-Symbol oben in der Menüleiste öffnet das Fenster, nochmal klicken blendet es aus.
@@ -116,23 +172,6 @@ Claude Code läuft in einem leeren Ordner, nicht in deinen Projekten.
 (`--no-session-persistence`), keine Eingabe-Historie, und die Anfragen tauchen nicht in den Chats
 auf claude.ai auf. Wie Anthropic die Anfragen selbst verarbeitet, richtet sich nach den
 Datenschutz-Einstellungen deines Claude-Kontos (claude.ai → Einstellungen → Datenschutz).
-
-## Voraussetzungen
-
-- macOS 13 (Ventura) oder neuer
-- Claude-Konto (Pro, Max, Team oder Enterprise)
-- Claude Code (die App findet auch das `claude` aus der VS-Code-Erweiterung). Fehlt es, bietet
-  die App „Claude Code installieren“ an.
-- Zum Selberbauen: Apples Entwicklerwerkzeuge (`xcode-select --install`)
-
-## Bauen & Installieren
-
-```bash
-git clone https://github.com/olien/OK-Social-Communication-Helper.git
-cd OK-Social-Communication-Helper
-./build.sh            # baut build/OK Social Communication Helper.app (Apple Silicon + Intel)
-./build.sh install    # baut, kopiert nach /Applications und startet die App
-```
 
 ## Verbindung zu Claude
 

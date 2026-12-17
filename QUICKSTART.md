@@ -1,8 +1,11 @@
 # OK Social Communication Helper – Schnellstart
 
+Am einfachsten lädst du die [fertige App](https://github.com/olien/OK-Social-Communication-Helper/releases/latest), siehe [README](README.md).
+Hier steht, wie du sie selbst baust.
+
 ## 1. Voraussetzungen (einmalig)
 - macOS 13 oder neuer und ein Claude-Konto (Pro, Max, Team oder Enterprise)
-- Apples Entwicklerwerkzeuge: `xcode-select --install`
+- Xcode aus dem App Store: einmal öffnen, Lizenz bestätigen, dann im Terminal `sudo xcode-select -s /Applications/Xcode.app/Contents/Developer`
 - Claude Code (falls schon installiert, z. B. für VS Code: überspringen):
 
 ```bash
@@ -31,4 +34,5 @@ Mehr dazu im [README](README.md).
 ## Probleme?
 - **„Claude Code nicht gefunden“** → „Claude Code installieren“ klicken, danach „Erneut prüfen“.
 - **Nicht verbunden trotz Anmeldung** → im Terminal `claude auth status` ausführen und die Ausgabe ansehen.
-- **Build-Fehler** → `make clean && ./build.sh`, dann die Fehlermeldung ansehen.
+- **Build-Fehler mit „SwiftUIMacros“** → Es sind nur die Command Line Tools aktiv. Xcode installieren und den Befehl aus Schritt 1 ausführen.
+- **Andere Build-Fehler** → `make clean && ./build.sh`, dann die Fehlermeldung ansehen.
