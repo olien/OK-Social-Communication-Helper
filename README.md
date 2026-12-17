@@ -1,6 +1,6 @@
 # OK Social Communication Helper
 
-Aktuelle Version: **1.9.0** (Build 16). Änderungen stehen im [Changelog](CHANGELOG.md).
+Aktuelle Version: **1.10.0** (Build 17). Änderungen stehen im [Changelog](CHANGELOG.md).
 
 Menüleisten-App für macOS (wie OK Farbeimer): Texte für Social Media, E-Mails und Nachrichten
 korrigieren, umformulieren oder beantworten lassen – mit Claude, **ohne API-Key**.
@@ -12,7 +12,7 @@ korrigieren, umformulieren oder beantworten lassen – mit Claude, **ohne API-Ke
 - **Esc** oder **⌘W** schließt das Fenster. Dabei werden **alle Eingaben gelöscht** (Nachricht, Infos, Ergebnis). Einstellungen bleiben.
 - **Alles löschen** (⌘N) rechts in der Optionen-Leiste leert alle Felder sofort.
 - In den blauen Kopfleisten: links **Einfügen** und **Leeren**, rechts **Kopieren** und **Leeren**.
-- **Reiter** oben: **Texte** (⌘1), **Regeln** (⌘2), **Einstellungen** (⌘,), **Hilfe** (⌘?).
+- **Reiter** oben: **Texte** (⌘1), **Regeln** (⌘2), **Mein Stil** (⌘3), **Einstellungen** (⌘,), **Hilfe** (⌘?).
 - **Einstellungen**: Konto (Abmelden / Verbinden), Modell, Unterschrift per Du / per Sie, Datenschutz, Version, Beenden.
 - **Hilfe**: diese Anleitung und das Changelog.
 - **Schriftgröße** der Textfelder: Einstellungen → Darstellung (Klein bis Sehr groß) oder ⌘+ / ⌘− / ⌘0.
@@ -30,7 +30,7 @@ Unten links stehen drei Knöpfe:
 | **Umformulieren** | ⇧⌘↩ | Klarer, prägnanter, freundlich und höflich. |
 
 Korrigieren oder Umformulieren schließt das Infofeld wieder (oder „Schließen“ im Infofeld).
-Rechts: **Kopieren** und **Leeren** in der Kopfleiste, unten **In Zwischenablage kopieren**.
+Rechts: **Als Beispiel merken**, **Kopieren** und **Leeren** in der Kopfleiste, unten **In Zwischenablage kopieren**.
 
 Antworten sind **immer freundlich und höflich**, aber natürlich – ohne geschwollene Floskeln wie „Vielen Dank für Ihr Vertrauen in uns“. Ausgegeben wird reiner Text ohne Markdown.
 
@@ -75,6 +75,23 @@ Beispiele:
 - „REDAXO“ immer in Großbuchstaben.
 - Keine Anglizismen, wenn es ein gutes deutsches Wort gibt.
 ```
+
+## Mein Stil
+
+Damit Texte nach dir klingen und nicht nach KI, bekommt Claude im Reiter **Mein Stil** (⌘3) echte Beispiele
+von dir. Das Modell wird dabei nicht trainiert: Die Beispiele gehen bei jeder passenden Anfrage mit.
+
+1. **Neues Beispiel** anklicken, einen selbst geschriebenen Text einfügen, Titel vergeben, speichern (⌘S).
+2. Mit der Checkbox festlegen, welche Beispiele aktiv sind.
+3. **Stil aus Beispielen ableiten** anklicken. Claude schreibt ein kurzes Stilprofil, das du anpassen kannst.
+   Es gilt erst nach **Stilprofil speichern**.
+
+- **Als Beispiel merken** (über dem Ergebnis): Hast du ein Ergebnis von Hand geändert, speichert der Knopf deine Fassung als neues Beispiel.
+- Beispiele und Stilprofil gelten beim **Umformulieren** und **Beantworten**. Beim Korrigieren bleibt der Stil des Originals.
+- Mitgeschickt werden höchstens die **6 neuesten aktiven** Beispiele, jedes auf 1.500 Zeichen gekürzt.
+- **Bitte anonymisieren:** Namen und Kundendaten vorher ersetzen, z. B. durch „Herr X“. Der Passwort-Filter erkennt keine Namen.
+- Vorrang: feste Regeln, dann eigene Regeln, dann Stilprofil und Beispiele, dann allgemeine Stilwünsche.
+- Gespeichert in `~/Library/Application Support/OK Social Communication Helper/` als `Beispiele.json` und `Stilprofil.md`.
 
 ## Datenschutz & Sicherheit
 
@@ -137,6 +154,7 @@ Sources/
 ├── Optionen.swift          – Anrede, Stil, Anweisungen an Claude
 ├── GeheimnisFilter.swift   – entfernt Passwörter/Tokens vor dem Senden
 ├── Regeln.swift            – eigene Regeln (Regeln.md) laden, speichern, Editor
+├── Stil.swift              – Mein Stil: Beispiele, Stilprofil, Reiter
 ├── Bereiche.swift          – Reiter, Einstellungen, Hilfe (README/Changelog)
 ├── Styles.swift            – Farben und Knöpfe wie OK Dateiverschiebesoftware
 └── ClaudeVerbindung.swift  – findet `claude`, Anmeldung, Anfragen (gesperrt, inkognito)

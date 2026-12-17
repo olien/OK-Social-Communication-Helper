@@ -2,6 +2,14 @@
 
 Alle Änderungen an der App. Die aktuelle Version steht oben im Fenster neben dem Namen.
 
+## 1.10.0 (Build 17) – 17.12.2026
+- Neuer Reiter **Mein Stil** (⌘3): eigene Beispieltexte sammeln, einzeln ein- und ausschalten und bearbeiten
+- **Stilprofil**: „Stil aus Beispielen ableiten“ lässt Claude deinen Schreibstil beschreiben; gespeichert wird erst nach deiner Prüfung
+- Beim Umformulieren und Beantworten gehen das Stilprofil und höchstens 6 aktive Beispiele (je bis 1.500 Zeichen) mit, beim Korrigieren nicht
+- **Als Beispiel merken** im Ergebnis: speichert deine von Hand geänderte Fassung
+- Neue feste Regeln gegen KI-Klang: wechselnde Satzlängen, weniger Listen, keine typischen Floskeln
+- Auch Beispiele und Stilprofil laufen vor dem Senden durch den Passwort-Filter
+
 ## 1.9.0 (Build 16) – 17.12.2026
 - Unterschrift wird beim ersten Start abgefragt (per Du / per Sie), statt fest vorgegeben zu sein; ohne Angabe enden Antworten ohne Namen
 - Anleitung und Schnellstart aktualisiert

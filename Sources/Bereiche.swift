@@ -3,11 +3,12 @@ import AppKit
 
 /// Die Tabs oben im Fenster.
 enum Bereich: String, CaseIterable, Hashable {
-    case texte, regeln, einstellungen, hilfe
+    case texte, regeln, meinStil, einstellungen, hilfe
     var titel: String {
         switch self {
         case .texte: return "Texte"
         case .regeln: return "Regeln"
+        case .meinStil: return "Mein Stil"
         case .einstellungen: return "Einstellungen"
         case .hilfe: return "Hilfe"
         }
@@ -99,6 +100,7 @@ struct EinstellungenView: View {
                     zeile("Kein Zugriff", "Claude bekommt nur den Text: keine Werkzeuge, keine Connectoren, keine Hooks, leerer Arbeitsordner.")
                     zeile("Inkognito", "Kein Gesprächsverlauf, keine Eingabe-Historie, erscheint nicht in den Chats auf claude.ai.")
                     zeile("Eingaben", "Werden beim Schließen des Fensters gelöscht.")
+                    zeile("Mein Stil", "Beispiele und Stilprofil bleiben auf dem Mac gespeichert. Beim Umformulieren und Beantworten gehen die aktiven Beispiele mit an Claude.")
                 }
 
                 karte("App", symbol: "info.circle") {

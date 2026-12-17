@@ -12,7 +12,9 @@ struct ContentView: View {
     @State private var statusMessage: String = "Bereit"
     @State private var statusColor: Color = .primary
     @State private var isLoading: Bool = false
+    @State private var letztesErgebnis: String = ""   // zuletzt von Claude geliefert, für „Als Beispiel merken“
     @StateObject private var regeln = RegelSpeicher()
+    @StateObject private var stilSpeicher = StilSpeicher()
     @State private var bereich: Bereich = .texte
     @AppStorage(Schrift.schluessel) private var schrift: Double = Schrift.standard
     @State private var anfrageNummer: Int = 0     // verwirft Antworten, die nach „Alles löschen“ noch eintreffen
@@ -54,6 +56,8 @@ struct ContentView: View {
                 .frame(maxHeight: .infinity)
             case .regeln:
                 RegelnView(speicher: regeln)
+            case .meinStil:
+                MeinStilView(speicher: stilSpeicher, claude: claude)
             case .einstellungen:
                 EinstellungenView(claude: claude, modell: $modell, onQuit: onQuit)
             case .hilfe:
@@ -108,10 +112,11 @@ struct ContentView: View {
             }
             .frame(minWidth: 200, alignment: .trailing)
 
-            // unsichtbare Tastenkürzel für die Tabs
-            Group {
+            // unsichtbare Tastenkürzel für die Tabs (ZStack: sonst kostet jeder Knopf Abstand in der Leiste)
+            ZStack {
                 Button("") { bereich = .texte }.keyboardShortcut("1", modifiers: .command)
                 Button("") { bereich = .regeln }.keyboardShortcut("2", modifiers: .command)
+                Button("") { bereich = .meinStil }.keyboardShortcut("3", modifiers: .command)
                 Button("") { bereich = .einstellungen }.keyboardShortcut(",", modifiers: .command)
                 Button("") { bereich = .hilfe }.keyboardShortcut("?", modifiers: .command)
                 Button("") { schrift = Schrift.groesser(schrift) }.keyboardShortcut("+", modifiers: .command)
@@ -224,7 +229,7 @@ struct ContentView: View {
         VStack(spacing: 0) {
             bereichsKopf(titel: beantworten ? "Erhaltene Nachricht" : "Originaltext",
                          symbol: beantworten ? "envelope.open" : "square.and.pencil",
-                         zusatz: zaehler(inputText)) {
+                         zusatz: zaehler(inputText)) { _ in
                 Button { einfuegen() } label: { Label("Einfügen", systemImage: "doc.on.clipboard") }
                     .buttonStyle(KopfButtonStyle())
                     .help("Text aus der Zwischenablage einfügen")
@@ -298,7 +303,14 @@ struct ContentView: View {
         VStack(spacing: 0) {
             bereichsKopf(titel: beantworten ? "Antwort" : "Ergebnis",
                          symbol: beantworten ? "arrowshape.turn.up.left" : "text.badge.checkmark",
-                         zusatz: zaehler(outputText)) {
+                         zusatz: zaehler(outputText)) { kompakt in
+                Button { alsBeispielMerken() } label: {
+                    Label(kompakt ? "Merken" : "Als Beispiel merken", systemImage: "star")
+                }
+                .buttonStyle(KopfButtonStyle())
+                .disabled(!kannMerken)
+                .help("Als Beispiel merken: speichert deine von Hand geänderte Fassung unter „Mein Stil“")
+                .accessibilityLabel("Als Beispiel merken")
                 Button { kopieren() } label: { Label("Kopieren", systemImage: "doc.on.doc") }
                     .buttonStyle(KopfButtonStyle())
                     .disabled(outputText.isEmpty)
@@ -328,16 +340,27 @@ struct ContentView: View {
     // MARK: Bausteine
 
     /// Blaue Kopfleiste wie „Auf diesem Mac“ / „Auf dem Server“.
+    /// Wird es eng, fällt zuerst der Zähler weg, dann werden Knöpfe kürzer (`kompakt`).
     private func bereichsKopf<Knoepfe: View>(titel: String, symbol: String, zusatz: String,
-                                            @ViewBuilder knoepfe: () -> Knoepfe) -> some View {
-        HStack(spacing: 10) {
-            Label(titel, systemImage: symbol).font(.headline)
-            Text(zusatz)
-                .font(.caption)
-                .foregroundStyle(Color.white.opacity(0.8))
-                .monospacedDigit()
-            Spacer()
-            knoepfe()
+                                            @ViewBuilder knoepfe: @escaping (Bool) -> Knoepfe) -> some View {
+        func zeile(mitZaehler: Bool, kompakt: Bool) -> some View {
+            HStack(spacing: 10) {
+                Label(titel, systemImage: symbol).font(.headline)
+                if mitZaehler {
+                    Text(zusatz)
+                        .font(.caption)
+                        .foregroundStyle(Color.white.opacity(0.8))
+                        .monospacedDigit()
+                }
+                Spacer(minLength: 0)
+                knoepfe(kompakt)
+            }
+            .lineLimit(1)
+        }
+        return ViewThatFits(in: .horizontal) {
+            zeile(mitZaehler: true, kompakt: false)
+            zeile(mitZaehler: false, kompakt: false)
+            zeile(mitZaehler: false, kompakt: true)
         }
         .padding(.horizontal, 15)
         .frame(height: 42)
@@ -425,9 +448,12 @@ struct ContentView: View {
         }
 
         outputText = ""
+        letztesErgebnis = ""
         anfrageNummer += 1
         let meineNummer = anfrageNummer
-        claude.ausfuehren(prompt: prompt, systemPrompt: Auftrag.systemPrompt(mitRegeln: regeln.fuerClaude), modell: modell,
+        claude.ausfuehren(prompt: prompt, systemPrompt: Auftrag.systemPrompt(mitRegeln: regeln.fuerClaude, stilprofil: stilSpeicher.stilprofil,
+                                                              beispiele: stilSpeicher.beispieleFuerClaude, aktion: aktion),
+                          modell: modell,
                           effort: aktion == .beantworten ? "medium" : "low",
                           teilText: { stueck in
                               if meineNummer == anfrageNummer { outputText += stueck }
@@ -437,6 +463,7 @@ struct ContentView: View {
             switch result {
             case .success(let text):
                 outputText = aktion == .korrigieren ? text : Absaetze.ordne(text)
+                letztesErgebnis = outputText
                 updateStatus("Fertig." + filterHinweis, color: alleFunde.isEmpty ? .green : .orange)
             case .failure(let error):
                 updateStatus("Fehler: \(error.localizedDescription)", color: .red)
@@ -450,8 +477,25 @@ struct ContentView: View {
         inputText = ""
         infoText = ""
         outputText = ""
+        letztesErgebnis = ""
         isLoading = false
         updateStatus("Bereit", color: .primary)
+    }
+
+    /// Nur wenn das Ergebnis von Claude stammt und von Hand geändert wurde, ist es wirklich die eigene Fassung.
+    private var kannMerken: Bool {
+        !isLoading && !letztesErgebnis.isEmpty && outputText != letztesErgebnis
+            && !outputText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func alsBeispielMerken() {
+        guard kannMerken else { return }
+        if stilSpeicher.merken(outputText) {
+            letztesErgebnis = outputText      // dieselbe Fassung nicht doppelt speichern
+            updateStatus("Als Beispiel gespeichert – gilt ab der nächsten Anfrage.", color: .green)
+        } else {
+            updateStatus(stilSpeicher.meldung, color: .red)
+        }
     }
 
     private func einfuegen() {
