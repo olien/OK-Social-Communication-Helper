@@ -201,4 +201,6 @@ Sources/
 
 ## Lizenz
 
-[MIT](LICENSE) – frei nutzbar, veränderbar und weitergebbar, ohne Gewähr.
+OK Social Communication Helper steht unter der [MIT-Lizenz](LICENSE) und wurde
+mit Unterstützung künstlicher Intelligenz erstellt. Die Software wird ohne
+Garantie oder Gewährleistung bereitgestellt; Einzelheiten stehen in der Lizenz.
